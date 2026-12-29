@@ -1136,14 +1136,14 @@ mkdocs = ">=1.5"
 
 [[package]]
 name = "mkdocs-git-revision-date-localized-plugin"
-version = "1.8.0"
+version = "1.8.1"
 description = "Mkdocs plugin that enables displaying the localized date of the last git modification of a markdown file."
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "mkdocs_git_revision_date_localized_plugin-1.8.0-py3-none-any.whl", hash = "sha256:b923a2d4fea712ab0eac8d0d1ab15facfab0dc05fba4efcff292743edb8da39e"},
-    {file = "mkdocs_git_revision_date_localized_plugin-1.8.0.tar.gz", hash = "sha256:d2737b8a268977c9cb9b8ea9ddf4d3bdf1fb161c46f1cbf5641cb7fea9a3ead3"},
+    {file = "mkdocs_git_revision_date_localized_plugin-1.8.1-py3-none-any.whl", hash = "sha256:744512e2edeef32f6fa46add4eb597cb2b53635ffc5267a5d2e26fb9fcd4ad04"},
+    {file = "mkdocs_git_revision_date_localized_plugin-1.8.1.tar.gz", hash = "sha256:b0289028e2c1394fd21dae96a14649d95a8a075a7c245fcce9b97a4682983fb4"},
 ]
 
 [package.dependencies]
@@ -2314,4 +2314,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "57afd71b1ad7d1f902a2c39ac51e3a60d06a75770ee64ac02c212ceac79a6752"
+content-hash = "fd85fd42d59ba0ca5e3e26976ace2609f6b2121fb33a2518863c1b6f437f52ed"
