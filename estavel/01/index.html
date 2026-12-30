@@ -2907,7 +2907,7 @@
 </blockquote>
 <details class="danger" open="open">
 <summary>Sobre as versões das bibliotecas instaladas</summary>
-<p>A última atualização dos pacotes deste material foi feita em: <strong>29/12/2026 às 18:21</strong>.</p>
+<p>A última atualização dos pacotes deste material foi feita em: <strong>30/12/2026 às 18:33</strong>.</p>
 <p>Caso você esteja lendo este material em um futuro distante ou enfrente erros de instalação, o <a href="../apendices/c_versoes_usadas/">apêndice C</a> contém todas as versões usadas no ambiente de forma detalhada.</p>
 </details>
 <h2 id="pipx">pipx</h2>
@@ -3329,7 +3329,7 @@ Esse comando diz ao uvicorn o seguinte: na pasta fast_zero existe um arquivo cha
 <ul>
 <li><code>-p no:warnings</code>: dizemos que não queremos mensagens de "warnings" na saída dos testes. Costuma deixar mais limpo.</li>
 <li><code>--cov=fast_zero</code>: diretório onde está nosso código que será testado, para mostrar por onde os testes passam</li>
-<li><code>--cov-context=test</code>: isola testes em contextos, para dizer exatamente qual teste executada cada linha de código.</li>
+<li><code>--cov-context=test</code>: isola testes em contextos, para dizer exatamente qual teste executou cada linha de código.</li>
 </ul>
 <p>Desta forma, ao testar, teremos uma visualização boa e coerente do que eles testam.</p>
 <blockquote>
@@ -3366,7 +3366,7 @@ Esse comando diz ao uvicorn o seguinte: na pasta fast_zero existe um arquivo cha
 </span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="m">7</span><span class="w"> </span>│<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="o">{</span><span class="s1">'messsage'</span>:<span class="w"> </span><span class="s1">'Olá Mundo!'</span><span class="o">}</span>
 </span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a><span class="w">  </span>╰╴<span class="w">             </span>━━━━━━━━
 </span></code></pre></div>
-<p>Nos dizendo que a string contida na linha <code class="language-py highlight"><span class="mi">8</span></code> coluna <code class="language-py highlight"><span class="mi">14</span></code> tem um erro: <code>messsage</code> deveria ser <code>message</code>.</p>
+<p>Nos dizendo que a string contida na linha <code class="language-py highlight"><span class="mi">7</span></code> coluna <code class="language-py highlight"><span class="mi">14</span></code> tem um erro: <code>messsage</code> deveria ser <code>message</code>.</p>
 <h4 id="configurando-a-analise">Configurando a análise</h4>
 <p>Como falantes de português, nem sempre queremos escrever tudo em inglês, como a documentação ou o <code>README.md</code> do repositório.</p>
 <p>Nesses casos, podemos configurar o <code>typos</code> para ignorar determinados arquivos:</p>
@@ -3381,7 +3381,7 @@ Esse comando diz ao uvicorn o seguinte: na pasta fast_zero existe um arquivo cha
 <p>A ideia do <a href="https://github.com/nat-n/poethepoet" target="_blank">Poe the Poet</a> (ou simplesmente <code>poe</code>) é ser um executor de tarefas (<em>task runner</em>) integrado ao nosso ecossistema de desenvolvimento. No lugar de ter que lembrar comandos longos e complexos, como os do FastAPI que vimos na execução da aplicação, que tal substituir tudo simplesmente por <code>poetry serve</code>?</p>
 <p>Isso funciona para qualquer comando complicado em nossa aplicação, simplificando as chamadas e centralizando o fluxo de trabalho no arquivo de configuração do projeto.</p>
 <p>O poe tem várias formas de ser instalado, no projeto via <code>pyproject.toml</code>, globalmente via <code>pipx</code>, ou diretamente como um plugin do poetry. Vamos injetar via <code>pipx</code>:</p>
-<div class="language-shell highlight"><span class="filename">$ Execução no terminal!</span><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>pipx<span class="w"> </span>inject<span class="w"> </span>poetry<span class="w"> </span>poethepoet<span class="o">[</span>poetry_plugin<span class="o">]</span><span class="w"> </span><span class="c1">#(1)!</span>
+<div class="language-shell highlight"><span class="filename">$ Execução no terminal!</span><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>pipx<span class="w"> </span>inject<span class="w"> </span>poetry<span class="w"> </span><span class="s2">"poethepoet[poetry_plugin]"</span><span class="w"> </span><span class="c1">#(1)!</span>
 </span></code></pre></div>
 <ol>
 <li>Instala o poethepoet no mesmo venv do pipx com o poetry, estendendo as funcionalidades dele.</li>
@@ -3390,6 +3390,7 @@ Esse comando diz ao uvicorn o seguinte: na pasta fast_zero existe um arquivo cha
 <summary>posso instalar de outras formas?</summary>
 <p>Sim, você pode: <a href="https://poethepoet.natn.io/installation.html">Guia de instalação do poethepoet</a>, mas para curso, o melhor caminho talvez seja via pipx, pois já instalamos ele.</p>
 </details>
+<p>Vamos configurar o <code>poe</code> com <code>py ""</code>, para não adicionar nenhum prefixo ao comando. Para que o poetry reconheça diretamente ao comando. Por exemplo <code>poetry serve</code>, sem a necessidade de <code>poetry poe serve</code>:</p>
 <div class="language-toml highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">pyproject.toml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-42-55">55</a></span>
 <span class="normal"><a href="#__codelineno-42-56">56</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-42-55"><a id="__codelineno-42-55" name="__codelineno-42-55"></a><span class="k">[tool.poe]</span><span class="w"> </span><span class="c1">#(1)!</span>
 </span><span id="__span-42-56"><a id="__codelineno-42-56" name="__codelineno-42-56"></a><span class="n">poetry_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
@@ -3666,7 +3667,7 @@ Esse comando diz ao uvicorn o seguinte: na pasta fast_zero existe um arquivo cha
 </span></span><span id="__span-53-10"><a id="__codelineno-53-10" name="__codelineno-53-10" href="#__codelineno-53-10"></a>-------------------------------------------
 </span><span id="__span-53-11"><a id="__codelineno-53-11" name="__codelineno-53-11" href="#__codelineno-53-11"></a>TOTAL<span class="w">                       </span><span class="m">5</span><span class="w">      </span><span class="m">1</span><span class="w">    </span><span class="m">80</span>%
 </span></code></pre></div>
-<p>Por não coletar nenhum teste, o pytest ainda retornou um "erro". Para ver a cobertura, precisaremos executar novamente o passo de cobertura manualmente:</p>
+<p>Por não coletar nenhum teste, o pytest ainda retornou um "erro". Para ver a cobertura em HTML, precisaremos executar novamente o passo de cobertura manualmente:</p>
 <div class="language-shell highlight"><span class="filename">$ Execução no terminal!</span><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>poetry<span class="w"> </span>run<span class="w"> </span>coverage<span class="w"> </span>html<span class="w"> </span>--show-contexts
 </span><span id="__span-54-2"><a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>Wrote<span class="w"> </span>HTML<span class="w"> </span>report<span class="w"> </span>to<span class="w"> </span>htmlcov/index.html
 </span></code></pre></div>
@@ -5612,7 +5613,7 @@ document.addEventListener("DOMContentLoaded", function() {
     <span class="md-icon" title="Última atualização">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 de dezembro de 2026 21:21:58 UTC">29 de dezembro de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="30 de dezembro de 2026 21:40:52 UTC">30 de dezembro de 2026</span>
   </span>
 
     
