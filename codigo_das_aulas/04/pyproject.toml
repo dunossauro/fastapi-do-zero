@@ -9,7 +9,7 @@ readme = "README.md"
 requires-python = ">=3.13,<4.0"
 dependencies = [
     "alembic (>=1.20.1,<2.0.0)",
-    "fastapi[standard] (>=0.170.3,<0.171.0)",
+    "fastapi[standard] (>=0.170.8,<0.171.0)",
     "pydantic-settings (>=2.16.4,<3.0.0)",
     "sqlalchemy (>=2.1.10,<3.0.0)"
 ]
